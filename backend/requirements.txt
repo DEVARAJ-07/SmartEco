@@ -10,3 +10,6 @@ skl2onnx==1.16.0
 onnxruntime==1.16.3
 pymongo==4.6.1
 
+# SMS Notification Dependencies
+twilio>=8.0.0
+tenacity>=8.0.0

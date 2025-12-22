@@ -1,6 +1,6 @@
 # Node modules
 node_modules/
-smarteco/frontend/node_modules/
+frontend/node_modules/
 
 # Python cache
 __pycache__/
@@ -14,20 +14,20 @@ __pycache__/
 .env
 .env.local
 .env.*.local
-smarteco/backend/.env
+backend/.env
 
 # Database files
 *.db
 *.sqlite
 *.sqlite3
-smarteco/backend/smarteco.db
+backend/smarteco.db
 
 # Build outputs
 dist/
 build/
 *.egg-info/
-smarteco/frontend/dist/
-smarteco/frontend/build/
+frontend/dist/
+frontend/build/
 
 # Logs
 *.log
@@ -58,7 +58,7 @@ Thumbs.db
 *.joblib
 *.model
 ml_models_trained/
-smarteco/backend/ml_models_trained/
+backend/ml_models_trained/
 
 # Temporary files
 *.tmp

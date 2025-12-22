@@ -16,6 +16,14 @@ from kpi import calculate_kpis
 from forecast import get_24h_forecast
 from database import get_db
 
+# Import SMS notifier for mobile notifications
+try:
+    from sms_notifier import SMS_NOTIFIER
+    SMS_AVAILABLE = True
+except ImportError:
+    SMS_AVAILABLE = False
+    print("⚠️  SMS notifier not available")
+
 
 def iso_now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -370,6 +378,83 @@ async def control_software(service: str, body: ControlAction) -> Dict[str, Any]:
         "service": service,
         "action": action,
         "new_state": STATE.control_states[service]
+    }
+
+
+# SMS Notification Endpoints
+@app.get("/api/notifications/status")
+async def get_notification_status() -> Dict[str, Any]:
+    """Get SMS notification service status"""
+    if not SMS_AVAILABLE:
+        return {
+            "status": "unavailable",
+            "message": "SMS notification service not configured"
+        }
+    
+    status = SMS_NOTIFIER.get_status()
+    return {
+        "status": "success",
+        **status
+    }
+
+
+@app.post("/api/notifications/toggle")
+async def toggle_notifications(enabled: bool) -> Dict[str, Any]:
+    """Enable or disable SMS notifications"""
+    if not SMS_AVAILABLE:
+        return {
+            "status": "error",
+            "message": "SMS notification service not available"
+        }
+    
+    SMS_NOTIFIER.enabled = enabled
+    return {
+        "status": "success",
+        "enabled": SMS_NOTIFIER.enabled,
+        "message": f"SMS notifications {'enabled' if enabled else 'disabled'}"
+    }
+
+
+@app.post("/api/notifications/test")
+async def test_notification() -> Dict[str, Any]:
+    """Send a test SMS notification"""
+    if not SMS_AVAILABLE:
+        return {
+            "status": "error",
+            "message": "SMS notification service not available"
+        }
+    
+    test_alert = {
+        "id": f"TEST-{int(datetime.now().timestamp())}",
+        "severity": "HIGH",
+        "resource": "system",
+        "message": "Test notification from SmartEco",
+        "location": "SmartEco Campus",
+        "created_at": iso_now()
+    }
+    
+    success = await SMS_NOTIFIER.send_notification(test_alert)
+    
+    return {
+        "status": "success" if success else "failed",
+        "message": "Test SMS sent" if success else "Failed to send test SMS",
+        "alert": test_alert
+    }
+
+
+@app.delete("/api/notifications/history")
+async def clear_notification_history() -> Dict[str, Any]:
+    """Clear sent notifications history"""
+    if not SMS_AVAILABLE:
+        return {
+            "status": "error",
+            "message": "SMS notification service not available"
+        }
+    
+    SMS_NOTIFIER.clear_sent_history()
+    return {
+        "status": "success",
+        "message": "Notification history cleared"
     }
 
 
