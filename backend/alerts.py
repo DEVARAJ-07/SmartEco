@@ -32,8 +32,11 @@ def _push_alert(alert: Dict[str, Any]) -> None:
     """
     Add alert to state and trigger SMS notification if applicable
     """
+<<<<<<< HEAD
     if "ts" not in alert:
         alert["ts"] = alert.get("created_at", iso_now())
+=======
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
     STATE.alerts.append(alert)
     
     # Send SMS notification for critical/high severity alerts
@@ -73,8 +76,12 @@ def evaluate_alerts() -> List[Dict[str, Any]]:
                 "consumption": round(energy, 2),
                 "expected": 120.0,
                 "estimated_loss_inr": 850,
+<<<<<<< HEAD
                 "created_at": iso_now(),
                 "ts": iso_now()
+=======
+                "created_at": iso_now()
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
             })
 
     # WATER
@@ -88,8 +95,12 @@ def evaluate_alerts() -> List[Dict[str, Any]]:
                 "location": "SmartEco Campus - Main Building",
                 "flow_rate": round(water, 2),
                 "estimated_loss_inr": 600,
+<<<<<<< HEAD
                 "created_at": iso_now(),
                 "ts": iso_now()
+=======
+                "created_at": iso_now()
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
             })
 
     # WASTE
@@ -103,8 +114,12 @@ def evaluate_alerts() -> List[Dict[str, Any]]:
                 "location": "SmartEco Campus - Main Building",
                 "capacity": int(waste),
                 "estimated_loss_inr": 300,
+<<<<<<< HEAD
                 "created_at": iso_now(),
                 "ts": iso_now()
+=======
+                "created_at": iso_now()
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
             })
 
     return STATE.alerts

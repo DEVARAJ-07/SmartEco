@@ -497,6 +497,7 @@ async def broadcast_loop():
         tele_water = STATE.telemetry.get('water_lpm', 0)
         
         # 1. Anomaly Detection
+<<<<<<< HEAD
         if AI_ENGINE.check_anomaly(tele_energy, tele_water) or STATE.crisis_state.get("ai_anomaly", False):
             # Set crisis flag
             STATE.crisis_state["ai_anomaly"] = True
@@ -510,6 +511,16 @@ async def broadcast_loop():
                     "created_at": iso_now(),
                     "ts": iso_now()
                 })
+=======
+        if AI_ENGINE.check_anomaly(tele_energy, tele_water):
+            alerts.insert(0, {
+                "id": f"ai_anom_{int(datetime.now().timestamp())}",
+                "message": "⚠️ AI ANOMALY: Unusual resource pattern detected",
+                "severity": "critical",
+                "resource": "system",
+                "ts": iso_now()
+            })
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
 
         # 2. Predictive Maintenance Score
         health_score = AI_ENGINE.predict_maintenance_health(tele_energy, tele_water)

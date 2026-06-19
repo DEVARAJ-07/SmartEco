@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+=======
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
 
 @tailwind base;
 @tailwind components;
@@ -6,6 +10,7 @@
 
 @layer base {
   body {
+<<<<<<< HEAD
     background-color: #04050d;
     color: #ffffff;
     font-family: 'Outfit', sans-serif;
@@ -34,6 +39,13 @@
     letter-spacing: 0.18em;
   }
 
+=======
+    @apply bg-cyber-black text-white font-sans overflow-hidden;
+  }
+}
+
+@layer utilities {
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -41,6 +53,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+<<<<<<< HEAD
 
   /* Liquid Mirror glassmorphism panel */
   .liquid-mirror-box {
@@ -99,4 +112,6 @@
   .bg-copper {
     background-color: #b87333;
   }
+=======
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
 }

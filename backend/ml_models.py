@@ -13,8 +13,13 @@ class SmartEcoAI:
         self.anomaly_model_path = os.path.join(self.model_dir, "anomaly_detector.pkl")
         self.maintenance_model_path = os.path.join(self.model_dir, "maintenance_predictor.pkl")
         
+<<<<<<< HEAD
         self.anomaly_detector = IsolationForest(contamination=0.05, random_state=42)
         self.maintenance_predictor = RandomForestRegressor(n_estimators=50, random_state=42)
+=======
+        self.anomaly_detector = None
+        self.maintenance_predictor = None
+>>>>>>> 5ecfa31a9c579f4ba6faea8c0a6d0e5d08325edb
         self.is_trained = False
         self.model_source = "none"
         
