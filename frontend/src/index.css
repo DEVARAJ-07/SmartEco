@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #04050d;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.03em;
+  }
+}
+
+.font-sans {
+  font-family: 'Outfit', sans-serif !important;
+}
+
+@layer utilities {
+  .tracking-wide {
+    letter-spacing: 0.08em;
+  }
+  .tracking-wider {
+    letter-spacing: 0.12em;
+  }
+  .tracking-widest {
+    letter-spacing: 0.18em;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Liquid Mirror glassmorphism panel */
+  .liquid-mirror-box {
+    background: linear-gradient(135deg, rgba(16, 20, 38, 0.4) 0%, rgba(8, 10, 24, 0.6) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.05), 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Liquid Mirror reflective button */
+  .liquid-mirror-btn {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.07) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: #ffffff;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .liquid-mirror-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.75s ease;
+  }
+
+  .liquid-mirror-btn:hover::after {
+    left: 150%;
+  }
+
+  .liquid-mirror-btn:hover {
+    border-color: rgba(184, 115, 81, 0.4);
+    box-shadow: 0 0 15px rgba(184, 115, 81, 0.15);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.12) 100%);
+  }
+
+  /* Copper highlight color utilities */
+  .text-copper {
+    color: #b87333;
+  }
+  .border-copper {
+    border-color: rgba(184, 115, 51, 0.3);
+  }
+  .bg-copper {
+    background-color: #b87333;
+  }
+}
